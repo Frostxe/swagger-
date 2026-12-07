@@ -1,0 +1,549 @@
+openapi: 3.0.3
+info:
+  title: Nomad Trails Kyrgyzstan API
+  version: 1.0.0
+  description: |
+    API для сайта Nomad Trails — индивидуальные путешествия по Кыргызстану.
+    Спецификация составлена по функциональности лендинга: каталог направлений,
+    подбор путешествия (planner), форма заявки, фото-кредиты, политика
+    конфиденциальности и админ-панель.
+    Сайт многоязычный: EN / KY / RU (параметр `lang`).
+  contact:
+    name: Nomad Trails
+servers:
+  - url: https://nomad-trails-kyrgyzstan.omurbek-chetymbaev.chatgpt.site/api
+    description: Production
+  - url: http://localhost:3000/api
+    description: Local
+
+tags:
+  - name: Destinations
+    description: Места и направления
+  - name: Planner
+    description: Подбор путешествия
+  - name: Enquiries
+    description: Заявки от путешественников
+  - name: Content
+    description: Статические страницы и фото-кредиты
+  - name: Admin
+    description: Управление сайтом (требуется авторизация)
+
+paths:
+  /destinations:
+    get:
+      tags: [Destinations]
+      summary: Список направлений
+      operationId: listDestinations
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+        - name: category
+          in: query
+          description: Фильтр по категории (All places / Lakes & slow days / Trails & big views / Culture & nomad life)
+          schema:
+            $ref: '#/components/schemas/Category'
+      responses:
+        '200':
+          description: Список направлений
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Destination'
+              example:
+                - id: issyk-kul
+                  order: 1
+                  name: Issyk-Kul
+                  category: lakes
+                  description: A sea-blue lake, mountain horizons and long, unhurried days.
+                  coordinates: { lat: 42.46, lng: 77.27 }
+                  image: /images/issyk-kul.webp
+
+  /destinations/{id}:
+    get:
+      tags: [Destinations]
+      summary: Получить направление по ID
+      operationId: getDestination
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, example: song-kul }
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: Направление
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /planner/suggestions:
+    post:
+      tags: [Planner]
+      summary: Подобрать идею путешествия
+      description: Блок «Find your journey» — по длительности и интересу возвращает стартовую точку.
+      operationId: getJourneySuggestion
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlannerRequest'
+            example:
+              duration: "5"
+              interest: trails
+      responses:
+        '200':
+          description: Подходящие направления
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlannerResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /enquiries:
+    post:
+      tags: [Enquiries]
+      summary: Отправить заявку
+      description: Форма «Let's begin your journey». Заявка сохраняется для организатора.
+      operationId: createEnquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnquiryCreate'
+            example:
+              name: Anna
+              contactMethod: telegram
+              contact: "@anna_travel"
+              preferredDate: "2027-07-15"
+              travellers: 2
+              message: Хотим увидеть Song-Kul и пожить в юрте.
+              consent: true
+      responses:
+        '201':
+          description: Заявка принята
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enquiry'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Слишком много запросов
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /photo-credits:
+    get:
+      tags: [Content]
+      summary: Авторы фотографий и лицензии
+      operationId: listPhotoCredits
+      responses:
+        '200':
+          description: Список кредитов
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PhotoCredit'
+
+  /pages/privacy:
+    get:
+      tags: [Content]
+      summary: Политика конфиденциальности
+      operationId: getPrivacyPolicy
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: Текст политики
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  title: { type: string }
+                  body: { type: string, description: Markdown }
+                  updatedAt: { type: string, format: date-time }
+
+  /admin/login:
+    post:
+      tags: [Admin]
+      summary: Вход в админ-панель
+      operationId: adminLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Токен доступа
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken: { type: string }
+                  expiresIn: { type: integer, example: 3600 }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /admin/enquiries:
+    get:
+      tags: [Admin]
+      summary: Список заявок
+      operationId: adminListEnquiries
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/EnquiryStatus'
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Страница заявок
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Enquiry'
+                  total: { type: integer }
+                  page: { type: integer }
+                  limit: { type: integer }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /admin/enquiries/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Admin]
+      summary: Получить заявку
+      operationId: adminGetEnquiry
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Заявка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enquiry'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Admin]
+      summary: Изменить статус / заметку
+      operationId: adminUpdateEnquiry
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  $ref: '#/components/schemas/EnquiryStatus'
+                internalNote: { type: string }
+      responses:
+        '200':
+          description: Обновлённая заявка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enquiry'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Admin]
+      summary: Удалить заявку
+      operationId: adminDeleteEnquiry
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204':
+          description: Удалено
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /admin/destinations:
+    post:
+      tags: [Admin]
+      summary: Создать направление
+      operationId: adminCreateDestination
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DestinationWrite'
+      responses:
+        '201':
+          description: Создано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /admin/destinations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    put:
+      tags: [Admin]
+      summary: Обновить направление
+      operationId: adminUpdateDestination
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DestinationWrite'
+      responses:
+        '200':
+          description: Обновлено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Admin]
+      summary: Удалить направление
+      operationId: adminDeleteDestination
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204':
+          description: Удалено
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    Lang:
+      name: lang
+      in: query
+      description: Язык контента
+      schema:
+        type: string
+        enum: [en, ky, ru]
+        default: en
+
+  responses:
+    NotFound:
+      description: Не найдено
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Не авторизован
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+
+  schemas:
+    Category:
+      type: string
+      enum: [lakes, trails, culture]
+      description: |
+        lakes — Lakes & slow days;
+        trails — Trails & big views;
+        culture — Culture & nomad life
+
+    Coordinates:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat: { type: number, format: double, example: 42.46 }
+        lng: { type: number, format: double, example: 77.27 }
+
+    Destination:
+      type: object
+      required: [id, name, category, description]
+      properties:
+        id: { type: string, example: issyk-kul }
+        order: { type: integer, example: 1 }
+        name: { type: string, example: Issyk-Kul }
+        category:
+          $ref: '#/components/schemas/Category'
+        description: { type: string }
+        coordinates:
+          $ref: '#/components/schemas/Coordinates'
+        image: { type: string, example: /images/issyk-kul.webp }
+
+    DestinationWrite:
+      type: object
+      required: [id, name, category, translations]
+      properties:
+        id: { type: string }
+        order: { type: integer }
+        category:
+          $ref: '#/components/schemas/Category'
+        coordinates:
+          $ref: '#/components/schemas/Coordinates'
+        image: { type: string }
+        translations:
+          type: object
+          description: Названия и описания по языкам
+          additionalProperties:
+            type: object
+            properties:
+              name: { type: string }
+              description: { type: string }
+          example:
+            en: { name: Song-Kul, description: Wide-open pastures, summer yurts and life under a bigger sky. }
+
+    PlannerRequest:
+      type: object
+      required: [duration, interest]
+      properties:
+        duration:
+          type: string
+          enum: ["3", "5", "7+"]
+          description: Сколько дней
+        interest:
+          $ref: '#/components/schemas/Category'
+
+    PlannerResponse:
+      type: object
+      properties:
+        headline: { type: string }
+        suggestedDestinations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Destination'
+        note: { type: string, example: Just an idea to begin with. Every journey can be tailored. }
+
+    ContactMethod:
+      type: string
+      enum: [email, phone, telegram]
+
+    EnquiryCreate:
+      type: object
+      required: [name, contactMethod, contact, travellers, consent]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        contactMethod:
+          $ref: '#/components/schemas/ContactMethod'
+        contact:
+          type: string
+          description: Email, телефон или Telegram — в зависимости от contactMethod
+        preferredDate:
+          type: string
+          format: date
+          description: Желаемая дата (необязательно)
+        travellers: { type: integer, minimum: 1, maximum: 50 }
+        message: { type: string, maxLength: 2000 }
+        lang:
+          type: string
+          enum: [en, ky, ru]
+        consent:
+          type: boolean
+          description: Согласие с политикой конфиденциальности (должно быть true)
+
+    EnquiryStatus:
+      type: string
+      enum: [new, in_progress, confirmed, closed]
+
+    Enquiry:
+      allOf:
+        - $ref: '#/components/schemas/EnquiryCreate'
+        - type: object
+          properties:
+            id: { type: string, format: uuid }
+            status:
+              $ref: '#/components/schemas/EnquiryStatus'
+            internalNote: { type: string }
+            createdAt: { type: string, format: date-time }
+
+    PhotoCredit:
+      type: object
+      properties:
+        title: { type: string, example: Ala-Kul, Kyrgyzstan }
+        author: { type: string, example: Bruno Rijsman }
+        sourceUrl: { type: string, format: uri }
+        license: { type: string, example: CC BY-SA 2.0 }
+        licenseUrl: { type: string, format: uri }
+        note: { type: string, example: Resized and converted to WebP; no scene alterations. }
+        image: { type: string }
+
+    Error:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+
+    ValidationError:
+      type: object
+      properties:
+        code: { type: string, example: validation_error }
+        message: { type: string }
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string, example: contact }
+              message: { type: string }
