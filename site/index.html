@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nomad Trails Kyrgyzstan</title>
+<meta name="claude:search" content="A travel landing page for individual journeys through Kyrgyzstan with alpine lakes, mountain trails and yurt camps. Visitors browse four destinations, use a trip planner, send an enquiry, and can create an account or sign in. Switches between English, Kyrgyz and Russian. Resembles a boutique tour operator website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Alpine lakes, mountain trails and nomadic culture. Thoughtful journeys through Kyrgyzstan, shaped around you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and open, a boutique travel site
+   IDEA a trail map: coordinates, numbered stops, a felt-red marker
+   PICTURE full-bleed photo of Ala-Kul under the title, then photo cards
+   COLOUR white snow ground, deep lake ink, turquoise water, felt red accent
+   TYPE Fraunces display + Manrope text
+   LAYOUT laptop: photo hero full width with title bottom left; phone: same, stacked sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a1d);--ink:light-dark(#0d2a2e,#e8f1f0);--mut:light-dark(#4f6b6e,#9fb7b8);--line:light-dark(#d8e4e3,#24393c);--soft:light-dark(#eef6f5,#12262a);--lake:light-dark(#0f7c84,#3cc2c6);--red:light-dark(#c83a2a,#ef6f5c);--deep:#0d2a2e;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}h2 em,h1 em{color:var(--lake)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.eye{font-size:13px;font-weight:700;color:var(--lake);margin-bottom:12px}
+.lead{color:var(--mut);font-size:17px;max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:var(--on);font:600 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lake);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.light{background:var(--on);color:var(--deep)}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{text-decoration:none;line-height:1;display:flex;flex-direction:column}
+.logo b{font:600 22px Fraunces,serif;letter-spacing:-.02em}.logo small{font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--lake)}
+nav{display:flex;gap:22px;flex:1}nav a{text-decoration:none;font-weight:500;color:var(--mut)}nav a:hover{color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--mut);font:700 12px Manrope;padding:6px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.who{display:flex;align-items:center;gap:8px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--lake);color:var(--on);display:grid;place-items:center;font-weight:700;border:0;cursor:pointer}
+@media(max-width:860px){nav{order:3;flex-basis:100%;gap:16px;font-size:14px}.hd .plan{display:none}}
+/* hero */
+.hero,.approach,.cta,.ph{position:relative;isolation:isolate}
+.art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#cfe6ec}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .photo{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}
+.art .shade{position:absolute;inset:0}
+.shade.bottom{background:linear-gradient(180deg,rgba(6,24,28,0) 30%,rgba(6,24,28,.72))}
+.shade.left{background:linear-gradient(90deg,rgba(6,24,28,.8),rgba(6,24,28,.1) 72%)}
+.shade.up{background:linear-gradient(0deg,rgba(6,24,28,.72),rgba(6,24,28,0) 62%)}
+.shade.card{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.42))}
+.ph .art{transition:transform .7s ease}.card:hover .ph .art{transform:scale(1.04)}
+.cloud{animation:drift 70s linear infinite alternate}
+@keyframes drift{to{transform:translateX(140px)}}
+.hero{min-height:min(88svh,780px);display:flex;align-items:flex-end;color:var(--on);background:#123c44}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.facts b{display:block;font:500 clamp(26px,3vw,36px) Fraunces,serif;color:var(--lake);white-space:nowrap}.facts span{font-size:14px;color:var(--mut)}
+@media(max-width:420px){.facts{grid-template-columns:1fr}}
+.hero .in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,96px);max-width:11ch}.hero h1 em{color:#9be7e4}
+.hero p{font-size:18px;max-width:44ch;margin:18px 0 28px;opacity:.95}
+.hero .eye{color:#c9f1ef}
+.coord{font-size:13px;font-weight:600;text-align:right;opacity:.9;white-space:nowrap}
+.coord span{display:block;font:500 20px Fraunces,serif}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr}.coord{text-align:left}}
+.strip{background:var(--deep);color:var(--on);display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;padding:16px max(5vw,16px);font-weight:600;font-size:15px}
+.strip span::before{content:"✧";color:#9be7e4;margin-right:10px}
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+@media(max-width:760px){.intro .wrap{grid-template-columns:1fr}}
+/* destinations */
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px Manrope;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:var(--on)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:12px}
+.ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+.ph .tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--deep);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.ph .ll{position:absolute;left:12px;bottom:12px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.card h3{font-size:26px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 small{font:700 13px Manrope;color:var(--red)}
+.card p{color:var(--mut)}
+/* approach */
+.approach{color:var(--on);background:#123c44}
+.approach .wrap{min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.approach h2{max-width:14ch}.approach h2 em{color:#9be7e4}.approach p{max-width:46ch;font-size:17px}
+.approach .eye{color:#c9f1ef}
+/* planner */
+.plan-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:stretch;margin-top:36px}
+@media(max-width:820px){.plan-grid{grid-template-columns:1fr}.plan-grid .ph{aspect-ratio:16/9}}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:24px}
+.q h3{font-size:22px;margin-bottom:12px;display:flex;gap:12px;align-items:baseline}.q h3 small{font:700 13px Manrope;color:var(--red)}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts button{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Manrope;cursor:pointer}
+.opts button b{font:600 22px Fraunces,serif;margin-right:4px}
+.opts button[aria-pressed=true]{border-color:var(--lake);box-shadow:inset 0 0 0 2px var(--lake)}
+.result{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:10px}
+.result h4{margin:0;font:500 24px Fraunces,serif}
+.result ul{margin:0;padding-left:18px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step b{font:600 15px Manrope;color:var(--red)}.step h3{font-size:24px;margin:6px 0 8px}.step p{color:var(--mut)}
+/* cta */
+.cta{color:var(--on);text-align:left;background:#14303a}
+.cta .wrap{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:24px}
+.cta h2 em{color:#9be7e4}.cta .eye{color:#c9f1ef}
+footer{background:var(--deep);color:#d6e6e5}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer .logo b{color:#fff}footer p{max-width:36ch;margin-top:12px;color:#a9c3c2}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a,footer button.lk{color:#d6e6e5;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left}
+footer a:hover,footer button.lk:hover{color:#fff;text-decoration:underline}
+.legal{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#a9c3c2}
+/* modals */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(6,24,28,.55);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto}
+.md{background:var(--bg);color:var(--ink);width:100%;max-width:520px;border-radius:22px;padding:clamp(20px,4vw,32px);position:relative;max-height:calc(100svh - 32px);overflow-y:auto}
+.md.wide{max-width:860px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.md h2{font-size:32px;margin:4px 40px 8px 0}
+.tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px;margin:18px 0 6px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:var(--mut);font:600 15px Manrope;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+form{display:grid;gap:14px;margin-top:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],textarea{width:100%;font:16px Manrope,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.seg label:has(input:checked){border-color:var(--lake);box-shadow:inset 0 0 0 1px var(--lake)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}.chk input{margin-top:3px;width:18px;height:18px;flex:none}
+.msg{min-height:22px;font-size:14px;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--lake)}
+.hint{font-size:13px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 12px}
+.acc-top{display:flex;gap:14px;align-items:center;margin:8px 0 18px}.acc-top .avatar{width:56px;height:56px;font-size:22px;cursor:default}
+.enq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;margin-bottom:10px}
+.enq b{font-size:15px}.enq span{font-size:13px;color:var(--mut)}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:600px){.credits{grid-template-columns:1fr}}
+.cr{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;font-size:13px;color:var(--mut)}
+.cr .ph{aspect-ratio:1;border-radius:12px}.cr b{color:var(--ink);display:block;font-size:14px}
+.cr a{color:var(--lake);margin-right:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none}.ph .art{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#top"><b>nomad trails</b><small>KYRGYZSTAN</small></a>
+    <nav><a href="#destinations" data-i="nav1">The places</a><a href="#approach" data-i="nav2">Our approach</a><a href="#planner" data-i="nav3">Find your journey</a></nav>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ky">KY</button><button type="button" data-l="ru">RU</button></div>
+    <div class="who" id="who"></div>
+    <a class="btn plan" href="#planner" data-i="plan">Plan a journey</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero band" data-scene="hero" data-shade="bottom">
+    <div class="in">
+      <div>
+        <div class="eye" data-i="hEy">KYRGYZSTAN · CENTRAL ASIA</div>
+        <h1 data-i="hT">Some places <em>stay with you.</em></h1>
+        <p data-i="hS">Alpine lakes. Open-hearted people. A different kind of journey, shaped around you.</p>
+        <a class="btn" href="#planner" data-i="hC">Find your kind of adventure</a>
+      </div>
+      <div class="coord"><span>42°19′ N · 78°32′ E</span>ALA-KUL · KYRGYZSTAN</div>
+    </div>
+  </section>
+  <div class="strip"><span data-i="s1">Thoughtfully planned</span><span data-i="s2">At your own pace</span><span data-i="s3">Closer to the country</span><span data-i="s4">Made for you</span></div>
+
+  <section class="band intro">
+    <div class="wrap">
+      <div><div class="eye" data-i="iEy">A small country. A big feeling.</div><h2 data-i="iT">A little further <em>from ordinary.</em></h2></div>
+      <div><p class="lead" data-i="iP">Beyond the familiar lies a country of impossibly blue lakes, winding mountain roads and a welcome that feels like home. Come for the landscapes. Leave with something more.</p><div class="facts"><div><b>90%+</b><span data-i="f1">of the country is mountains</span></div><div><b>≈2,000</b><span data-i="f2">lakes, from tiny tarns to Issyk-Kul</span></div><div><b>7,439 m</b><span data-i="f3">Jengish Chokusu, the highest peak</span></div></div><p style="margin-top:24px"><a class="btn ghost" href="#destinations" data-i="iC">Get to know Kyrgyzstan</a></p></div>
+    </div>
+  </section>
+
+  <section class="band" id="destinations" style="padding-top:0">
+    <div class="wrap">
+      <div class="dhead">
+        <div><div class="eye" data-i="dEy">Find your somewhere</div><h2 data-i="dT">Places worth <em>getting lost in.</em></h2><p class="lead" data-i="dP">Four starting points. Countless ways to make them your own.</p></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band approach" id="approach" data-scene="land" data-shade="left">
+    <div class="wrap">
+      <div class="eye" data-i="aEy">The beauty is in between</div>
+      <h2 data-i="aT">Less of a schedule. <em>More of a feeling.</em></h2>
+      <p data-i="aP">A cup of tea in a yurt. A quiet turn in the trail. The kind of view that makes you put your phone away. Leave a little room for the unexpected.</p>
+      <p><a class="btn light" href="#planner" data-i="aC">A journey that feels like you</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="planner">
+    <div class="wrap">
+      <div class="eye" data-i="pEy">Let’s make it yours</div>
+      <h2 data-i="pT">Your next chapter <em>starts here.</em></h2>
+      <p class="lead" data-i="pP">Tell us how much time you have and what draws you in. We’ll find a starting point for your own Kyrgyz adventure.</p>
+      <div class="plan-grid">
+        <div class="ph" data-scene="horse" data-shade="none" role="img" aria-label="Horse beside Song-Kul lake"></div>
+        <div class="panel">
+          <div class="q"><h3><small>01</small><span data-i="q1">How long can you stay?</span></h3><div class="opts" id="dur"></div></div>
+          <div class="q"><h3><small>02</small><span data-i="q2">What calls to you?</span></h3><div class="opts" id="int"></div></div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="eye" data-i="stEy">From an idea to an adventure</div>
+      <h2 data-i="stT">Good journeys begin with a conversation.</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3 data-i="st1t">Find your feeling</h3><p data-i="st1p">Start with a place, a mood or a little curiosity.</p></div>
+        <div class="step"><b>02</b><h3 data-i="st2t">Make it personal</h3><p data-i="st2p">Tell us your dates, your wishes and your travel style.</p></div>
+        <div class="step"><b>03</b><h3 data-i="st3t">Take the next step</h3><p data-i="st3p">Discuss the details and agree a journey that suits you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cta" data-scene="mountain" data-shade="up">
+    <div class="wrap">
+      <div><div class="eye">NOMAD TRAILS · KYRGYZSTAN</div><h2 data-i="mT">The mountains <em>are calling.</em></h2></div>
+      <button class="btn" type="button" data-open="enq" data-i="mC">Let’s plan something</button>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top"><b>nomad trails</b><small>KYRGYZSTAN</small></a><p data-i="fAbout">Individual journeys through Kyrgyzstan. More space to explore, more time to feel.</p></div>
+    <ul><li><a href="#destinations" data-i="nav1">The places</a></li><li><a href="#approach" data-i="nav2">Our approach</a></li><li><a href="#planner" data-i="nav3">Find your journey</a></li></ul>
+    <ul><li><button class="lk" type="button" data-open="enq" data-i="mC">Let’s plan something</button></li><li><button class="lk" type="button" id="acctLink" data-i="manage">My account</button></li><li><button class="lk" type="button" data-open="cred" data-i="credits">Photo credits</button></li><li><a id="privLink" href="https://nomad-trails-kyrgyzstan.omurbek-chetymbaev.chatgpt.site/en/privacy" data-i="privacy">Privacy</a></li></ul>
+  </div>
+  <div class="legal"><span data-i="fBase">Based in Kyrgyzstan · Open to the world</span><span>© 2026 Nomad Trails. <span data-i="copy">Travel with curiosity.</span></span></div>
+</footer>
+
+<!-- Auth -->
+<div class="ov" id="auth" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="auT">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="eye">NOMAD TRAILS</div>
+    <h2 id="auT" data-i="auT">Your traveller account</h2>
+    <p class="note" data-i="auSub">Save your enquiries and plan faster next time.</p>
+    <div class="tabs"><button type="button" id="tReg" data-i="tabReg">Sign up</button><button type="button" id="tLog" data-i="tabLog">Sign in</button></div>
+    <form id="authForm" novalidate>
+      <label class="f" id="fName"><span data-i="auName">Your name</span><input type="text" id="auName" autocomplete="name"></label>
+      <label class="f"><span>Email</span><input type="email" id="auEmail" autocomplete="email"></label>
+      <label class="f"><span data-i="auPass">Password (at least 8 characters)</span><input type="password" id="auPass" autocomplete="new-password"></label>
+      <label class="chk" id="fCons"><input type="checkbox" id="auCons"><span data-i="consent">I agree to the processing of my details as described in the privacy policy.</span></label>
+      <button class="btn" type="submit" id="auGo">Sign up</button>
+      <div class="msg" id="auMsg" role="status"></div>
+      <p class="hint" data-i="auNote">Demo accounts are stored only in this browser. A real backend is needed to share accounts across devices.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Account -->
+<div class="ov" id="acct" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="acT">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="acc-top"><div class="avatar" id="acAv"></div><div><h2 id="acT" style="margin:0;font-size:28px"></h2><div class="note" id="acMail"></div></div></div>
+    <div class="note" id="acSince"></div>
+    <h3 style="font-size:22px;margin:22px 0 12px" data-i="acEnq">My enquiries</h3>
+    <div id="acList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="button" data-open="enq" data-i="acNew">New enquiry</button><button class="btn ghost" type="button" id="logout" data-i="acOut">Sign out</button></div>
+  </div>
+</div>
+
+<!-- Enquiry -->
+<div class="ov" id="enq" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="eT">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="eye" data-i="pEy">Let’s make it yours</div>
+    <h2 id="eT" data-i="eT">Let’s begin your journey.</h2>
+    <p class="note" data-i="eP">Share a few details. Your enquiry will be saved for the organiser to review.</p>
+    <form id="enqForm" novalidate>
+      <label class="f"><span data-i="eName">Your name *</span><input type="text" id="eName" autocomplete="name"></label>
+      <div class="f"><span style="font-weight:600;font-size:14px" data-i="eHow">How can we reach you?</span>
+        <div class="seg"><label><input type="radio" name="how" value="email" checked> Email</label><label><input type="radio" name="how" value="phone"> <span data-i="phone">Phone</span></label><label><input type="radio" name="how" value="telegram"> Telegram</label></div></div>
+      <label class="f"><span data-i="eContact">Contact details *</span><input type="text" id="eContact"></label>
+      <div class="row2"><label class="f"><span data-i="eDate">Preferred date (optional)</span><input type="date" id="eDate"></label><label class="f"><span data-i="eTrav">Travellers *</span><input type="number" id="eTrav" min="1" max="50" value="2"></label></div>
+      <label class="f"><span data-i="eMsg">Anything on your mind? (optional)</span><textarea id="eMsg"></textarea></label>
+      <label class="chk"><input type="checkbox" id="eCons"><span data-i="consent">I agree to the processing of my details as described in the privacy policy.</span></label>
+      <button class="btn" type="submit" data-i="eSend">Send my enquiry</button>
+      <div class="msg" id="eMsgOut" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Credits -->
+<div class="ov" id="cred" hidden>
+  <div class="md wide" role="dialog" aria-modal="true" aria-labelledby="crT">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="eye">NOMAD TRAILS</div><h2 id="crT" data-i="credits">Photo credits</h2>
+    <div class="credits" id="crList"></div>
+  </div>
+</div>
+
+<script>
+{
+const IMG='https://nomad-trails-kyrgyzstan.omurbek-chetymbaev.chatgpt.site/images/';
+const T={
+en:{nav1:'The places',nav2:'Our approach',nav3:'Find your journey',plan:'Plan a journey',signin:'Sign in',hEy:'KYRGYZSTAN · CENTRAL ASIA',hT:'Some places <em>stay with you.</em>',hS:'Alpine lakes. Open-hearted people. A different kind of journey, shaped around you.',hC:'Find your kind of adventure',s1:'Thoughtfully planned',s2:'At your own pace',s3:'Closer to the country',s4:'Made for you',iEy:'A small country. A big feeling.',iT:'A little further <em>from ordinary.</em>',iP:'Beyond the familiar lies a country of impossibly blue lakes, winding mountain roads and a welcome that feels like home. Come for the landscapes. Leave with something more.',iC:'Get to know Kyrgyzstan',dEy:'Find your somewhere',dT:'Places worth <em>getting lost in.</em>',dP:'Four starting points. Countless ways to make them your own.',all:'All places',lakes:'Lakes & slow days',trails:'Trails & big views',culture:'Culture & nomad life',d1:'A sea-blue lake, mountain horizons and long, unhurried days.',d2:'Alpine trails, rushing rivers and peaks that pull you a little higher.',d3:'A quiet emerald lake tucked into a protected mountain landscape.',d4:'Wide-open pastures, summer yurts and life under a bigger sky.',aEy:'The beauty is in between',aT:'Less of a schedule. <em>More of a feeling.</em>',aP:'A cup of tea in a yurt. A quiet turn in the trail. The kind of view that makes you put your phone away. Leave a little room for the unexpected.',aC:'A journey that feels like you',pEy:'Let’s make it yours',pT:'Your next chapter <em>starts here.</em>',pP:'Tell us how much time you have and what draws you in. We’ll find a starting point for your own Kyrgyz adventure.',q1:'How long can you stay?',q2:'What calls to you?',days:'days',rT:'{d} days around {p}',rGo:'Plan this journey',rNote:'Just an idea to begin with. Every journey can be tailored.',stEy:'From an idea to an adventure',stT:'Good journeys begin with a conversation.',st1t:'Find your feeling',st1p:'Start with a place, a mood or a little curiosity.',st2t:'Make it personal',st2p:'Tell us your dates, your wishes and your travel style.',st3t:'Take the next step',st3p:'Discuss the details and agree a journey that suits you.',mT:'The mountains <em>are calling.</em>',mC:'Let’s plan something',fAbout:'Individual journeys through Kyrgyzstan. More space to explore, more time to feel.',fBase:'Based in Kyrgyzstan · Open to the world',copy:'Travel with curiosity.',privacy:'Privacy',credits:'Photo credits',manage:'My account',auT:'Your traveller account',auSub:'Save your enquiries and plan faster next time.',tabReg:'Sign up',tabLog:'Sign in',auName:'Your name',auPass:'Password (at least 8 characters)',consent:'I agree to the processing of my details as described in the privacy policy.',auNote:'Demo accounts are stored only in this browser. A real backend is needed to share accounts across devices.',eName:'Your name *',eHow:'How can we reach you?',phone:'Phone',eContact:'Contact details *',eDate:'Preferred date (optional)',eTrav:'Travellers *',eMsg:'Anything on your mind? (optional)',eT:'Let’s begin your journey.',eP:'Share a few details. Your enquiry will be saved for the organiser to review.',eSend:'Send my enquiry',eOk:'Thank you! Your enquiry is saved. We’ll be in touch soon.',acEnq:'My enquiries',acNone:'No enquiries yet.',acNew:'New enquiry',acOut:'Sign out',acSince:'Member since {d}',errName:'Please enter your name.',errEmail:'Please enter a valid email.',errPass:'Password must be at least 8 characters.',errCons:'Please accept the privacy policy.',errTaken:'This email is already registered. Try signing in.',errWrong:'Wrong email or password.',errContact:'Please add your contact details.',errTrav:'Number of travellers must be 1 or more.',okReg:'Welcome, {n}! Your account is ready.',okLog:'Welcome back, {n}!',crNote:'Resized and converted to WebP; no scene alterations.',f1:'of the country is mountains',f2:'lakes, from tiny tarns to Issyk-Kul',f3:'Jengish Chokusu, the highest peak',alt:'alt.'},
+ru:{nav1:'Места',nav2:'Наш подход',nav3:'Подобрать путешествие',plan:'Спланировать поездку',signin:'Войти',hEy:'КЫРГЫЗСТАН · ЦЕНТРАЛЬНАЯ АЗИЯ',hT:'Есть места, <em>которые остаются с тобой.</em>',hS:'Горные озёра. Открытые люди. Другое путешествие, созданное под вас.',hC:'Найти своё приключение',s1:'Продуманно',s2:'В вашем темпе',s3:'Ближе к стране',s4:'Только для вас',iEy:'Маленькая страна. Большое чувство.',iT:'Чуть дальше <em>от обычного.</em>',iP:'За привычным лежит страна невероятно синих озёр, извилистых горных дорог и гостеприимства, в котором чувствуешь себя как дома. Приезжайте за пейзажами. Уезжайте с чем-то большим.',iC:'Познакомиться с Кыргызстаном',dEy:'Найдите своё место',dT:'Места, где хочется <em>потеряться.</em>',dP:'Четыре отправные точки. Бесконечно много способов сделать их своими.',all:'Все места',lakes:'Озёра и неспешные дни',trails:'Тропы и большие виды',culture:'Культура и кочевая жизнь',d1:'Лазурное озеро, горный горизонт и долгие неторопливые дни.',d2:'Альпийские тропы, бурные реки и вершины, что зовут чуть выше.',d3:'Тихое изумрудное озеро в заповедных горах.',d4:'Бескрайние пастбища, летние юрты и жизнь под огромным небом.',aEy:'Красота между строк',aT:'Меньше расписания. <em>Больше чувства.</em>',aP:'Чай в юрте. Тихий поворот тропы. Вид, ради которого убираешь телефон. Оставьте немного места для неожиданного.',aC:'Путешествие, похожее на вас',pEy:'Сделаем его вашим',pT:'Ваша новая глава <em>начинается здесь.</em>',pP:'Расскажите, сколько у вас времени и что вас манит. Мы подберём отправную точку для вашего кыргызского приключения.',q1:'Сколько дней у вас есть?',q2:'Что вас зовёт?',days:'дней',rT:'{d} дней: {p}',rGo:'Спланировать это путешествие',rNote:'Это лишь идея для начала. Любое путешествие можно настроить под вас.',stEy:'От идеи до приключения',stT:'Хорошие путешествия начинаются с разговора.',st1t:'Найдите своё настроение',st1p:'Начните с места, настроения или просто любопытства.',st2t:'Сделайте его личным',st2p:'Расскажите о датах, пожеланиях и стиле путешествия.',st3t:'Сделайте следующий шаг',st3p:'Обсудим детали и договоримся о поездке, которая вам подходит.',mT:'Горы <em>зовут.</em>',mC:'Давайте спланируем',fAbout:'Индивидуальные путешествия по Кыргызстану. Больше простора, больше времени почувствовать.',fBase:'Мы в Кыргызстане · Открыты миру',copy:'Путешествуйте с любопытством.',privacy:'Конфиденциальность',credits:'Авторы фото',manage:'Мой кабинет',auT:'Аккаунт путешественника',auSub:'Сохраняйте заявки и планируйте быстрее.',tabReg:'Регистрация',tabLog:'Вход',auName:'Ваше имя',auPass:'Пароль (минимум 8 символов)',consent:'Я согласен на обработку моих данных согласно политике конфиденциальности.',auNote:'Демо-аккаунты хранятся только в этом браузере. Чтобы аккаунты работали на всех устройствах, нужен сервер.',eName:'Ваше имя *',eHow:'Как с вами связаться?',phone:'Телефон',eContact:'Контакт *',eDate:'Желаемая дата (необязательно)',eTrav:'Путешественников *',eMsg:'Что-то ещё? (необязательно)',eT:'Начнём ваше путешествие.',eP:'Расскажите немного о себе. Заявка сохранится, и организатор её рассмотрит.',eSend:'Отправить заявку',eOk:'Спасибо! Заявка сохранена. Скоро свяжемся с вами.',acEnq:'Мои заявки',acNone:'Заявок пока нет.',acNew:'Новая заявка',acOut:'Выйти',acSince:'С нами с {d}',errName:'Укажите имя.',errEmail:'Введите корректный email.',errPass:'Пароль должен быть не короче 8 символов.',errCons:'Нужно согласие с политикой конфиденциальности.',errTaken:'Этот email уже зарегистрирован. Попробуйте войти.',errWrong:'Неверный email или пароль.',errContact:'Укажите контакт.',errTrav:'Путешественников должно быть 1 или больше.',okReg:'Добро пожаловать, {n}! Аккаунт создан.',okLog:'С возвращением, {n}!',crNote:'Изменён размер, сконвертировано в WebP; сцена не изменялась.',f1:'территории страны занимают горы',f2:'озёр, от крошечных до Иссык-Куля',f3:'пик Жеңиш Чокусу, высшая точка',alt:'выс.'},
+ky:{nav1:'Жерлер',nav2:'Биздин ыкма',nav3:'Саякатыңды тап',plan:'Саякат пландоо',signin:'Кирүү',hEy:'КЫРГЫЗСТАН · БОРБОРДУК АЗИЯ',hT:'Кээ бир жерлер <em>жүрөктө калат.</em>',hS:'Тоо көлдөрү. Ак пейил эл. Сизге ылайыкталган башкача саякат.',hC:'Өз жолуңду тап',s1:'Ойлонулуп түзүлгөн',s2:'Өз ыргагыңыз менен',s3:'Өлкөгө жакыныраак',s4:'Сиз үчүн',iEy:'Кичинекей өлкө. Чоң сезим.',iT:'Кадимкиден <em>бир аз алысыраак.</em>',iP:'Таанымал жерлердин артында укмуштуудай көк көлдөр, ийри-буйру тоо жолдору жана үйдөгүдөй жылуу тосуп алуу бар. Табияты үчүн келиңиз. Андан да көптү ала кетесиз.',iC:'Кыргызстан менен таанышуу',dEy:'Өз жериңди тап',dT:'Адашууга <em>арзырлык жерлер.</em>',dP:'Төрт башталыш чекити. Аларды өзүңүздүкү кылуунун сансыз жолу.',all:'Бардык жерлер',lakes:'Көлдөр жана шашылбаган күндөр',trails:'Жолдор жана кенен көрүнүштөр',culture:'Маданият жана көчмөн жашоо',d1:'Деңиздей көк көл, тоо горизонту жана узун, шашылбаган күндөр.',d2:'Альп жолдору, шаркыраган дарыялар жана бийикке тарткан чокулар.',d3:'Корголгон тоолордун арасындагы тынч зымырыт көл.',d4:'Кең жайлоолор, жайкы боз үйлөр жана чоң асман астындагы жашоо.',aEy:'Сулуулук ортосунда',aT:'Азыраак график. <em>Көбүрөөк сезим.</em>',aP:'Боз үйдөгү бир чыны чай. Жолдун тынч бурулушу. Телефонуңузду катып коё турган көрүнүш. Күтүлбөгөн нерсеге бир аз орун калтырыңыз.',aC:'Сизге окшош саякат',pEy:'Аны өзүңүздүкү кылалы',pT:'Жаңы барагыңыз <em>ушул жерден башталат.</em>',pP:'Канча убактыңыз бар жана эмне кызыктырат, айтып бериңиз. Кыргыз саякатыңыз үчүн башталыш чекитин табабыз.',q1:'Канча күн боло аласыз?',q2:'Сизди эмне чакырат?',days:'күн',rT:'{d} күн: {p}',rGo:'Бул саякатты пландоо',rNote:'Бул башталгыч идея гана. Ар бир саякатты өзгөртсө болот.',stEy:'Идеядан саякатка чейин',stT:'Жакшы саякат сүйлөшүүдөн башталат.',st1t:'Сезимиңди тап',st1p:'Бир жерден, маанайдан же жөн гана кызыгуудан баштаңыз.',st2t:'Жекече кылыңыз',st2p:'Даталарыңыз, каалооңуз жана саякат стилиңиз жөнүндө айтыңыз.',st3t:'Кийинки кадам',st3p:'Деталдарды талкуулап, сизге ылайык саякатты макулдашабыз.',mT:'Тоолор <em>чакырып жатат.</em>',mC:'Пландап көрөлү',fAbout:'Кыргызстан боюнча жекече саякаттар. Изилдөөгө көбүрөөк мейкиндик, сезүүгө көбүрөөк убакыт.',fBase:'Кыргызстанда жайгашканбыз · Дүйнөгө ачыкпыз',copy:'Кызыгуу менен саякаттаңыз.',privacy:'Купуялык',credits:'Сүрөт авторлору',manage:'Менин кабинетим',auT:'Саякатчынын аккаунту',auSub:'Өтүнмөлөрүңүздү сактап, тезирээк пландаңыз.',tabReg:'Катталуу',tabLog:'Кирүү',auName:'Атыңыз',auPass:'Сырсөз (кеминде 8 белги)',consent:'Купуялык саясатына ылайык маалыматтарымды иштетүүгө макулмун.',auNote:'Демо аккаунттар ушул браузерде гана сакталат. Бардык түзмөктөрдө иштеши үчүн сервер керек.',eName:'Атыңыз *',eHow:'Сиз менен кантип байланышабыз?',phone:'Телефон',eContact:'Байланыш *',eDate:'Каалаган күн (милдеттүү эмес)',eTrav:'Саякатчылар *',eMsg:'Дагы бир нерсе? (милдеттүү эмес)',eT:'Саякатыңызды баштайлы.',eP:'Бир аз маалымат калтырыңыз. Өтүнмө сакталып, уюштуруучу карап чыгат.',eSend:'Өтүнмө жөнөтүү',eOk:'Рахмат! Өтүнмөңүз сакталды. Жакында байланышабыз.',acEnq:'Менин өтүнмөлөрүм',acNone:'Азырынча өтүнмө жок.',acNew:'Жаңы өтүнмө',acOut:'Чыгуу',acSince:'{d} бери биз менен',errName:'Атыңызды жазыңыз.',errEmail:'Туура email жазыңыз.',errPass:'Сырсөз кеминде 8 белгиден турушу керек.',errCons:'Купуялык саясатына макулдук керек.',errTaken:'Бул email катталган. Кирип көрүңүз.',errWrong:'Email же сырсөз туура эмес.',errContact:'Байланышыңызды жазыңыз.',errTrav:'Саякатчылар 1 же андан көп болушу керек.',okReg:'Кош келиңиз, {n}! Аккаунт түзүлдү.',okLog:'Кайра кош келиңиз, {n}!',crNote:'Өлчөмү өзгөртүлүп, WebP форматына которулган; сахна өзгөртүлгөн эмес.',f1:'өлкөнүн аймагы тоолор',f2:'көл, кичинесинен Ысык-Көлгө чейин',f3:'Жеңиш чокусу, эң бийик чоку',alt:'бийикт.'}};
+const DEST=[{id:'issyk-kul',name:'Issyk-Kul',cat:'lakes',d:'d1',ll:'42.46° N · 77.27° E',h:'1,607 m'},{id:'ala-archa',name:'Ala-Archa',cat:'trails',d:'d2',ll:'42.56° N · 74.48° E',h:'≈2,100 m'},{id:'sary-chelek',name:'Sary-Chelek',cat:'lakes',d:'d3',ll:'41.87° N · 71.96° E',h:'1,873 m'},{id:'song-kul',name:'Song-Kul',cat:'culture',d:'d4',ll:'41.84° N · 75.15° E',h:'3,016 m'}];
+
+/* ---------- illustrated landscapes (shown when photos can't load) ---------- */
+const W=1600,H=1000,R=n=>Math.round(n);
+const SC={
+ hero:{seed:11,sky:['#6fbcdd','#c9e8f1','#f1f6f0'],clouds:[[380,170,1.3],[1180,120,1]],
+  ranges:[{y:520,amp:300,n:6,col:'#9bb2c3',col2:'#c6d5dd',snow:320,mist:'rgba(255,255,255,.55)'},{y:620,amp:270,n:5,col:'#5a7a8b',col2:'#7c97a2',snow:440},{y:700,amp:140,n:7,col:'#3b6857',col2:'#2c5244',smooth:1}],
+  lake:{y:700,cols:['#68d6d2','#22a4a9','#0d6c76']},
+  hills:[[-30,600,260,640,640,1010,'#2d5c46','#1b3e30'],[1630,590,1330,620,960,1010,'#2a5843','#193a2d']],
+  trees:[{n:26,x0:-30,x1:380,y0:640,y1:960,h0:40,h1:120,col:'#1d4634'},{n:26,x0:1230,x1:1640,y0:630,y1:960,h0:40,h1:120,col:'#1d4634'}]},
+ 'issyk-kul':{seed:23,sky:['#94cdea','#e0f1f4','#fbf0dc'],sun:[1080,250,44,'#fff7dc'],clouds:[[420,190,1]],
+  ranges:[{y:610,amp:180,n:9,col:'#a7bbca',col2:'#cad6dd',snow:500,mist:'rgba(255,255,255,.6)'},{y:645,amp:60,n:8,col:'#7f99a6',col2:'#91a9b3',smooth:1}],
+  lake:{y:645,cols:['#5bb9dc','#2b87b9','#1a5c88']},ground:[860,'#efe2bf','#d8c597'],
+  poplars:[{n:8,x0:1150,x1:1560,y0:850,y1:880,h0:250,h1:310,col:'#3d6a38'},{n:4,x0:40,x1:330,y0:860,y1:880,h0:230,h1:280,col:'#466f3c'}]},
+ 'ala-archa':{seed:37,sky:['#86c0e2','#d8ebf3'],clouds:[[1100,150,.9]],
+  ranges:[{y:540,amp:390,n:4,col:'#7b8e9b',col2:'#a2b2bb',snow:290,shade:.24},{y:650,amp:230,n:5,col:'#4d6571',col2:'#5f7681',snow:480},{y:770,amp:200,n:6,col:'#2c5640',col2:'#21432f',smooth:1}],
+  trees:[{n:70,x0:-40,x1:1640,y0:640,y1:820,h0:30,h1:60,col:'#1b3f2b'}],ground:[860,'#3d6c47','#284f35'],
+  river:'M760,640 C700,720 920,770 820,850 C740,910 900,960 860,1010 L1080,1010 C1040,950 900,900 980,850 C1080,770 820,720 800,640 Z',
+  trees2:[{n:12,x0:-40,x1:540,y0:880,y1:1000,h0:120,h1:220,col:'#163826'},{n:12,x0:1120,x1:1640,y0:880,y1:1000,h0:120,h1:220,col:'#163826'}]},
+ 'sary-chelek':{seed:41,sky:['#a6d7e4','#e7f4ef'],clouds:[[500,180,1.1]],
+  ranges:[{y:560,amp:210,n:6,col:'#8eb0a7',col2:'#b4cbc3',smooth:1,mist:'rgba(255,255,255,.55)'},{y:680,amp:230,n:5,col:'#3f805d',col2:'#2e684a',smooth:1}],
+  trees:[{n:80,x0:-40,x1:1640,y0:470,y1:690,h0:24,h1:44,col:'#22573d'}],
+  lake:{y:700,cols:['#46bea0','#1e8a73','#13594c']},
+  hills:[[-30,650,320,670,700,1010,'#2b6448','#1b4532'],[1630,640,1300,660,920,1010,'#296046','#1a4331']],
+  trees2:[{n:24,x0:-30,x1:420,y0:680,y1:980,h0:50,h1:130,col:'#173e2b'},{n:22,x0:1220,x1:1640,y0:670,y1:980,h0:50,h1:130,col:'#173e2b'}]},
+ 'song-kul':{seed:53,sky:['#7fbde4','#d4ebf2','#f7efd8'],clouds:[[360,160,1.2],[1240,210,.9]],
+  ranges:[{y:540,amp:150,n:7,col:'#9cb1b7',col2:'#c1cecf',snow:440,smooth:1},{y:580,amp:70,n:6,col:'#7e9b86',col2:'#97b093',smooth:1}],
+  lake:{y:580,cols:['#6ec2e2','#3b9bc5']},ground:[625,'#acc66c','#6c9844'],flowers:60,
+  yurts:[[610,770,95],[770,795,120],[945,760,82]],horses:[[1170,860,170,'#5b3a25'],[1330,835,120,'#2f241d']]},
+ land:{seed:67,sky:['#8ac3e3','#e1f0ee'],clouds:[[1300,150,1]],
+  ranges:[{y:560,amp:340,n:5,col:'#98adba',col2:'#c2d0d7',snow:330,mist:'rgba(255,255,255,.5)'},{y:710,amp:270,n:4,col:'#4c7a55',col2:'#386445',smooth:1}],
+  trees:[{n:60,x0:-40,x1:1640,y0:460,y1:730,h0:28,h1:58,col:'#21472e'}],ground:[770,'#83b15c','#4c873d'],flowers:40,
+  yurts:[[1040,870,115],[1215,895,95],[1360,860,72]]},
+ horse:{seed:79,sky:['#9fd0e9','#e9f4f2'],clouds:[[420,170,1]],
+  ranges:[{y:560,amp:240,n:6,col:'#a2b5bf',col2:'#c8d5db',snow:420},{y:600,amp:60,n:6,col:'#7d9b8a',col2:'#8fa996',smooth:1}],
+  lake:{y:600,cols:['#76c6e2','#3c96be']},ground:[700,'#98bb60','#5e8b3b'],flowers:30,horses:[[800,930,460,'#6a3f25']]},
+ mountain:{seed:97,sky:['#25365f','#7d6996','#f0a479'],
+  ranges:[{y:620,amp:440,n:4,col:'#686d92',col2:'#897e9e',snow:330,snowCol:'#ffd8c6',shade:.3},{y:790,amp:270,n:5,col:'#384464',col2:'#2a3451',snow:610,snowCol:'#f1c6bd'},{y:900,amp:150,n:7,col:'#1b2939',col2:'#131e2b',smooth:1}],
+  trees:[{n:46,x0:-40,x1:1640,y0:820,y1:1000,h0:50,h1:120,col:'#0e1923'}]}
+};
+let SID=0;
+function pine(x,y,h,col){const w=h*.42;return `<path d="M${R(x)},${R(y-h)}L${R(x+w*.55)},${R(y-h*.42)}H${R(x+w*.3)}L${R(x+w*.72)},${R(y-h*.05)}H${R(x-w*.72)}L${R(x-w*.3)},${R(y-h*.42)}H${R(x-w*.55)}Z" fill="${col}"/><path d="M${R(x)},${R(y-h)}L${R(x+w*.55)},${R(y-h*.42)}H${R(x+w*.3)}L${R(x+w*.72)},${R(y-h*.05)}H${R(x)}Z" fill="#000" opacity=".2"/>`}
+function poplar(x,y,h,col){return `<rect x="${R(x-h*.012)}" y="${R(y-h*.15)}" width="${R(h*.024)+1}" height="${R(h*.15)}" fill="#4a3a2a"/><ellipse cx="${R(x)}" cy="${R(y-h*.55)}" rx="${R(h*.11)}" ry="${R(h*.47)}" fill="${col}"/><ellipse cx="${R(x+h*.04)}" cy="${R(y-h*.52)}" rx="${R(h*.06)}" ry="${R(h*.42)}" fill="#000" opacity=".16"/>`}
+function yurt(x,y,s){return `<ellipse cx="${R(x)}" cy="${R(y)}" rx="${R(s*.8)}" ry="${R(s*.08)}" fill="#000" opacity=".15"/><rect x="${R(x-s*.6)}" y="${R(y-s*.55)}" width="${R(s*1.2)}" height="${R(s*.55)}" fill="#f8f4ea"/><rect x="${R(x+s*.2)}" y="${R(y-s*.55)}" width="${R(s*.4)}" height="${R(s*.55)}" fill="#000" opacity=".08"/><path d="M${R(x-s*.66)},${R(y-s*.5)}Q${R(x)},${R(y-s*1.2)} ${R(x+s*.66)},${R(y-s*.5)}Z" fill="#eee6d3"/><rect x="${R(x-s*.62)}" y="${R(y-s*.56)}" width="${R(s*1.24)}" height="${R(s*.08)}" fill="#c83a2a"/><rect x="${R(x-s*.13)}" y="${R(y-s*.4)}" width="${R(s*.26)}" height="${R(s*.4)}" fill="#a52d20"/><circle cx="${R(x)}" cy="${R(y-s*.86)}" r="${R(s*.07)}" fill="#c83a2a"/>`}
+function horse(x,y,s,col){const t=`translate(${R(x-s/2)},${R(y-s*.8)}) scale(${s})`;return `<ellipse cx="${R(x)}" cy="${R(y)}" rx="${R(s*.4)}" ry="${R(s*.035)}" fill="#000" opacity=".18"/><g transform="${t}"><path d="M.30 .30C.45 .27 .70 .27 .80 .32C.88 .35 .90 .45 .86 .52L.85 .80H.81L.80 .56L.74 .55L.73 .80H.69L.68 .56C.55 .59 .40 .59 .33 .55L.32 .80H.28L.27 .55L.23 .80H.19L.22 .50C.20 .45 .20 .40 .21 .35L.12 .22L.04 .26L.02 .22L.10 .10L.13 .05L.16 .09C.22 .16 .26 .24 .30 .30Z" fill="${col}"/><path d="M.86 .36C.96 .40 .96 .60 .92 .72C.89 .60 .88 .50 .85 .44Z" fill="#1d1410"/><path d="M.14 .08C.20 .14 .26 .22 .31 .29L.27 .31C.22 .24 .17 .16 .12 .11Z" fill="#1d1410"/></g>`}
+function scene(k){
+  const c=SC[k];if(!c)return '';let s=c.seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const id='sc'+(SID++);let o='',defs='';
+  const grad=(g,cols)=>{defs+=`<linearGradient id="${id+g}" x1="0" y1="0" x2="0" y2="1">${cols.map((cl,i)=>`<stop offset="${cols.length>1?i/(cols.length-1):0}" stop-color="${cl}"/>`).join('')}</linearGradient>`;return `url(#${id+g})`};
+  o+=`<rect width="${W}" height="${H}" fill="${grad('sky',c.sky)}"/>`;
+  if(c.sun){const[x,y,rad,col]=c.sun;defs+=`<radialGradient id="${id}sun"><stop offset="0" stop-color="${col}" stop-opacity=".85"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;o+=`<circle cx="${x}" cy="${y}" r="${rad*5}" fill="url(#${id}sun)"/><circle cx="${x}" cy="${y}" r="${rad}" fill="${col}"/>`}
+  (c.clouds||[]).forEach(([x,y,k2])=>{o+=`<g class="cloud" fill="#fff" opacity=".8"><ellipse cx="${x}" cy="${y}" rx="${R(95*k2)}" ry="${R(26*k2)}"/><ellipse cx="${R(x+50*k2)}" cy="${R(y-16*k2)}" rx="${R(62*k2)}" ry="${R(32*k2)}"/><ellipse cx="${R(x-58*k2)}" cy="${R(y-6*k2)}" rx="${R(46*k2)}" ry="${R(21*k2)}"/></g>`});
+  let last='';
+  const forest=(list)=>(list||[]).forEach(T=>{const a=[];for(let i=0;i<T.n;i++)a.push([T.x0+r()*(T.x1-T.x0),T.y0+r()*(T.y1-T.y0)]);a.sort((p,q)=>p[1]-q[1]).forEach(([x,y])=>{o+=pine(x,y,T.h0+(T.h1-T.h0)*((y-T.y0)/((T.y1-T.y0)||1)),T.col)})});
+  c.ranges.forEach((g,ri)=>{
+    const pts=[],step=(W+120)/g.n;
+    for(let i=0;i<=g.n;i++){const x=-60+i*step+(r()-.5)*step*.35;pts.push([x,g.y-g.amp*(.5+.5*r())]);if(i<g.n)pts.push([x+step*(.42+.16*r()),g.y-g.amp*(.08+.3*r())])}
+    let d=`M-60,${H}L${R(pts[0][0])},${R(pts[0][1])}`;
+    for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];d+=g.smooth?`Q${R(p[0])},${R(p[1])} ${R((p[0]+q[0])/2)},${R((p[1]+q[1])/2)}`:`L${R(q[0])},${R(q[1])}`}
+    d+=`L${W+60},${H}Z`;
+    const cid=id+'c'+ri;defs+=`<clipPath id="${cid}"><path d="${d}"/></clipPath>`;
+    o+=`<path d="${d}" fill="${grad('r'+ri,[g.col,g.col2||g.col])}"/>`;
+    if(g.snow){let sd=`M-60,-10H${W+60}`;for(let x=W+60;x>=-60;x-=40)sd+=`L${x},${R(g.snow+(r()-.35)*g.amp*.26)}`;o+=`<path d="${sd}Z" fill="${g.snowCol||'#f3f7fa'}" clip-path="url(#${cid})"/>`}
+    let sh='';for(let i=0;i+1<pts.length;i+=2){const p=pts[i],v=pts[i+1];sh+=`M${R(p[0])},${R(p[1])}L${R(v[0])},${R(v[1])}L${R(p[0]+(v[0]-p[0])*.45)},${H}Z`}
+    o+=`<path d="${sh}" fill="#0a1c22" opacity="${g.shade??.17}" clip-path="url(#${cid})"/>`;
+    if(g.mist)o+=`<rect y="${R(g.y-g.amp*.25)}" width="${W}" height="${R(g.amp*.5+80)}" fill="${grad('m'+ri,['rgba(255,255,255,0)',g.mist,'rgba(255,255,255,0)'])}"/>`;
+    if(ri===0||!c.lake||g.y<=c.lake.y)last=d;
+    if(ri===c.ranges.length-1)forest(c.trees);
+  });
+  if(c.lake){const L=c.lake;defs+=`<clipPath id="${id}lk"><rect y="${L.y}" width="${W}" height="${H-L.y}"/></clipPath>`;
+    o+=`<rect y="${L.y}" width="${W}" height="${H-L.y}" fill="${grad('lk',L.cols)}"/><g clip-path="url(#${id}lk)" opacity=".26"><path d="${last}" transform="translate(0,${2*L.y}) scale(1,-1)" fill="#0b3b45"/></g>`;
+    for(let i=0;i<14;i++){const y=L.y+8+r()*(H-L.y)*.7,w=40+r()*160;o+=`<rect x="${R(r()*W)}" y="${R(y)}" width="${R(w)}" height="2" rx="1" fill="#fff" opacity="${(.2+r()*.3).toFixed(2)}"/>`}}
+  if(c.ground){const[y,c1,c2]=c.ground;o+=`<path d="M-20,${H+10}V${y}Q${W*.25},${y-34} ${W*.5},${y+4}T${W+20},${y-12}V${H+10}Z" fill="${grad('gr',[c1,c2])}"/>`}
+  if(c.river)o+=`<path d="${c.river}" fill="${grad('rv',['#cdeef3','#7cc6d6'])}"/>`;
+  (c.hills||[]).forEach(([x0,y0,cx,cy,x1,y1,c1,c2],i)=>{o+=`<path d="M${x0},${H+10}L${x0},${y0}Q${cx},${cy} ${x1},${y1}L${x1},${H+10}Z" fill="${grad('h'+i,[c1,c2])}"/>`});
+  forest(c.trees2);
+  (c.poplars||[]).forEach(T=>{for(let i=0;i<T.n;i++){const x=T.x0+(T.x1-T.x0)*(i+r()*.6)/T.n;o+=poplar(x,T.y0+r()*(T.y1-T.y0),T.h0+r()*(T.h1-T.h0),T.col)}});
+  if(c.flowers&&c.ground){for(let i=0;i<c.flowers;i++){const y=c.ground[0]+40+r()*(H-c.ground[0]-40);o+=`<circle cx="${R(r()*W)}" cy="${R(y)}" r="${R(2+(y-c.ground[0])/90)}" fill="${['#f7d24a','#ffffff','#e86a5a','#c79ae6'][i%4]}" opacity=".9"/>`}}
+  (c.yurts||[]).forEach(([x,y,z])=>{o+=yurt(x,y,z)});
+  (c.horses||[]).forEach(([x,y,z,col])=>{o+=horse(x,y,z,col)});
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>${defs}</defs>${o}</svg>`;
+}
+const art=(k,shade)=>`<div class="art">${scene(k)}<div class="photo" style="background-image:url(${IMG+k}.webp)"></div>${shade&&shade!=='none'?`<div class="shade ${shade}"></div>`:''}</div>`;
+function mountScenes(){document.querySelectorAll('[data-scene]').forEach(el=>{if(!el.querySelector(':scope>.art'))el.insertAdjacentHTML('afterbegin',art(el.dataset.scene,el.dataset.shade))})}
+const CREDITS=[['hero','Ala-Kul, Kyrgyzstan','Bruno Rijsman','https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_(Kyrgyzstan,_August_2019)_-_97_(50566044102).jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0'],['issyk-kul','Issyk-Kul','Ninara from Helsinki, Finland','https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(42812885110).jpg','CC BY 2.0','https://creativecommons.org/licenses/by/2.0'],['ala-archa','Ala-Archa','Vilya Shoni','https://commons.wikimedia.org/wiki/File:Mountains_in_the_National_Park_Ala_Archa_01.jpg','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0'],['sary-chelek','Sary-Chelek','Аттокуров Нурсултан','https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D1%82%D0%BE_%D0%B2_%D0%B1%D0%B8%D0%BE%D1%81%D1%84%D0%B5%D1%80%D0%BD%D0%BE%D0%BC_%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%B5_%D0%A1%D0%B0%D1%80%D1%8B-%D0%A7%D0%B5%D0%BB%D0%B5%D0%BA.jpg','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0'],['song-kul','Song-Kul','ThomasG','https://commons.wikimedia.org/wiki/File:NoviNomad_yurt_camp,_near_Son-Kol_lake,_Kyrgyzstan_-_panoramio_(1).jpg','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0'],['land','Altyn Arashan','Adam Harangozó','https://commons.wikimedia.org/wiki/File:Yurts_in_Altyn_Arashan,_Kyrgyzstan.jpg','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0'],['horse','Song-Kul','ElPrismaDeFer','https://commons.wikimedia.org/wiki/File:Horse_standing_by_Song_Kul_Lake_-_Kyrgyztan.jpg','CC BY 4.0','https://creativecommons.org/licenses/by/4.0'],['mountain','Ala-Archa','Guliaim Aiylchy','https://commons.wikimedia.org/wiki/File:Ala_Archa.jpg','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0']];
+const PICK={lakes:['issyk-kul','sary-chelek'],trails:['ala-archa','issyk-kul'],culture:['song-kul','issyk-kul']};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MEM={};
+const get=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return k in MEM?MEM[k]:d};
+const put=(k,v)=>{MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lang=get('nt_lang','en');if(!T[lang])lang='en';
+let filter='all',dur='5',intr='lakes',mode='register';
+const t=(k,v={})=>(T[lang][k]||T.en[k]||k).replace(/\{(\w)\}/g,(m,x)=>v[x]??'');
+const users=()=>get('nt_users',[]);
+const me=()=>{const id=get('nt_sess',null);return users().find(u=>u.id===id)||null};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hashPw(pw,salt){
+  if(crypto.subtle){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256))}
+  let h=0;for(const c of salt+pw)h=(h*31+c.charCodeAt(0))|0;return 'x'+h;
+}
+const fmtDate=iso=>new Date(iso).toLocaleDateString(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'ky-KG',{day:'numeric',month:'long',year:'numeric'});
+
+function renderCards(){
+  $('chips').innerHTML=['all','lakes','trails','culture'].map(c=>`<button type="button" data-f="${c}" aria-pressed="${c===filter}">${t(c)}</button>`).join('');
+  $('cards').innerHTML=DEST.map((d,i)=>({d,i})).filter(x=>filter==='all'||x.d.cat===filter).map(({d,i})=>`<article class="card"><div class="ph" role="img" aria-label="${d.name}">${art(d.id,'card')}<span class="tag">${t(d.cat)}</span><span class="ll">${d.ll} · ${t('alt')} ${d.h}</span></div><h3>${d.name}<small>0${i+1}</small></h3><p>${t(d.d)}</p></article>`).join('');
+}
+function renderPlanner(){
+  $('dur').innerHTML=['3','5','7+'].map(x=>`<button type="button" data-d="${x}" aria-pressed="${x===dur}"><b>${x}</b>${t('days')}</button>`).join('');
+  $('int').innerHTML=['lakes','trails','culture'].map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===intr}">${t(x)}</button>`).join('');
+  const n=dur==='3'?1:2,ids=PICK[intr].slice(0,n),names=ids.map(id=>DEST.find(d=>d.id===id).name);
+  $('result').innerHTML=`<h4>${t('rT',{d:dur,p:names.join(' + ')})}</h4><ul>${ids.map(id=>{const d=DEST.find(x=>x.id===id);return `<li><b>${d.name}</b>: ${t(d.d)}</li>`}).join('')}</ul><div><button class="btn" type="button" id="planGo">${t('rGo')}</button></div><p class="note">${t('rNote')}</p>`;
+}
+function renderWho(){
+  const u=me();
+  $('who').innerHTML=u?`<button class="avatar" type="button" id="avBtn" title="${esc(u.name)}">${esc(u.name.trim()[0]||'?').toUpperCase()}</button>`:`<button class="btn ghost" type="button" id="signBtn">${t('signin')}</button>`;
+}
+function renderCredits(){
+  $('crList').innerHTML=CREDITS.map(c=>`<div class="cr"><div class="ph">${art(c[0],'')}</div><div><b>${esc(c[1])}</b>© ${esc(c[2])}<br><a href="${c[3]}" target="_blank" rel="noopener">Wikimedia Commons ↗</a><a href="${c[5]}" target="_blank" rel="noopener">${c[4]}</a><br>${t('crNote')}</div></div>`).join('');
+}
+function renderAccount(){
+  const u=me();if(!u)return;
+  $('acAv').textContent=(u.name.trim()[0]||'?').toUpperCase();$('acT').textContent=u.name;$('acMail').textContent=u.email;
+  $('acSince').textContent=t('acSince',{d:fmtDate(u.createdAt)});
+  const list=get('nt_enq',[]).filter(e=>e.userId===u.id).reverse();
+  $('acList').innerHTML=list.length?list.map(e=>`<div class="enq"><b>${esc(e.travellers)} × ${esc(e.date||'—')}</b><span>${esc(e.how)}: ${esc(e.contact)} · ${esc(fmtDate(e.createdAt))}</span>${e.message?`<span>${esc(e.message)}</span>`:''}</div>`).join(''):`<p class="note">${t('acNone')}</p>`;
+}
+function applyLang(){
+  document.documentElement.lang=lang;put('nt_lang',lang);
+  document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=t(el.dataset.i)});
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('privLink').href=`https://nomad-trails-kyrgyzstan.omurbek-chetymbaev.chatgpt.site/${lang}/privacy`;
+  setMode(mode,true);renderCards();renderPlanner();renderWho();renderCredits();renderAccount();mountScenes();
+}
+function open(id){document.querySelectorAll('.ov').forEach(o=>o.hidden=o.id!==id);document.body.style.overflow='hidden';const f=$(id).querySelector('input,button.btn');if(f)setTimeout(()=>f.focus(),30)}
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.hidden=true);document.body.style.overflow=''}
+function setMode(m,keep){
+  mode=m;$('tReg').setAttribute('aria-pressed',m==='register');$('tLog').setAttribute('aria-pressed',m==='login');
+  $('fName').hidden=m==='login';$('fCons').hidden=m==='login';
+  $('auGo').textContent=t(m==='register'?'tabReg':'tabLog');$('auPass').autocomplete=m==='register'?'new-password':'current-password';
+  if(!keep)say('auMsg','');
+}
+function say(id,txt,ok){$(id).textContent=txt;$(id).className='msg '+(txt?(ok?'ok':'err'):'')}
+function openEnquiry(msg){
+  const u=me();say('eMsgOut','');
+  if(u){$('eName').value=u.name;if(!$('eContact').value){$('eContact').value=u.email;document.querySelector('input[name=how][value=email]').checked=true}}
+  if(msg!=null)$('eMsg').value=msg;
+  open('enq');
+}
+function openAccount(){me()?(renderAccount(),open('acct')):(setMode('register'),open('auth'))}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-open]');if(!b)return;
+  if(b.dataset.l){lang=b.dataset.l;applyLang()}
+  else if(b.dataset.f){filter=b.dataset.f;renderCards()}
+  else if(b.dataset.d){dur=b.dataset.d;renderPlanner()}
+  else if(b.dataset.n){intr=b.dataset.n;renderPlanner()}
+  else if(b.id==='planGo'){const names=PICK[intr].slice(0,dur==='3'?1:2).map(id=>DEST.find(d=>d.id===id).name);openEnquiry(`${dur} ${t('days')} · ${t(intr)} · ${names.join(' + ')}`)}
+  else if(b.id==='signBtn'){setMode('login');open('auth')}
+  else if(b.id==='avBtn'||b.id==='acctLink')openAccount();
+  else if(b.dataset.open==='enq')openEnquiry();
+  else if(b.dataset.open==='cred')open('cred');
+  else if(b.id==='tReg')setMode('register');
+  else if(b.id==='tLog')setMode('login');
+  else if(b.id==='logout'){put('nt_sess',null);closeAll();renderWho()}
+  else if(b.hasAttribute('data-close'))closeAll();
+});
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('auName').value.trim(),email=$('auEmail').value.trim().toLowerCase(),pw=$('auPass').value;
+  if(mode==='register'&&!name)return say('auMsg',t('errName'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('auMsg',t('errEmail'));
+  if(pw.length<8)return say('auMsg',t('errPass'));
+  const list=users();
+  if(mode==='register'){
+    if(!$('auCons').checked)return say('auMsg',t('errCons'));
+    if(list.some(u=>u.email===email))return say('auMsg',t('errTaken'));
+    const salt=uid(),u={id:uid(),name,email,salt,hash:await hashPw(pw,salt),createdAt:new Date().toISOString()};
+    list.push(u);put('nt_users',list);put('nt_sess',u.id);say('auMsg',t('okReg',{n:name}),true);
+  }else{
+    const u=list.find(x=>x.email===email);
+    if(!u||u.hash!==await hashPw(pw,u.salt))return say('auMsg',t('errWrong'));
+    put('nt_sess',u.id);say('auMsg',t('okLog',{n:u.name}),true);
+  }
+  $('auPass').value='';renderWho();setTimeout(()=>{closeAll();say('auMsg','')},1100);
+});
+
+$('enqForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('eName').value.trim(),contact=$('eContact').value.trim(),trav=parseInt($('eTrav').value,10);
+  if(!name)return say('eMsgOut',t('errName'));
+  if(!contact)return say('eMsgOut',t('errContact'));
+  if(!(trav>=1))return say('eMsgOut',t('errTrav'));
+  if(!$('eCons').checked)return say('eMsgOut',t('errCons'));
+  const u=me(),list=get('nt_enq',[]);
+  list.push({id:uid(),userId:u?u.id:null,name,how:document.querySelector('input[name=how]:checked').value,contact,date:$('eDate').value,travellers:trav,message:$('eMsg').value.trim(),createdAt:new Date().toISOString()});
+  put('nt_enq',list);say('eMsgOut',t('eOk'),true);$('eMsg').value='';$('eCons').checked=false;
+});
+
+applyLang();
+}
+</script>
+</body>
+</html>
